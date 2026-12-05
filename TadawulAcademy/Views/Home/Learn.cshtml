@@ -1,0 +1,74 @@
+@{
+    ViewData["Title"] = "Learn the Basics";
+    ViewData["Active"] = "Learn";
+    ViewData["Onload"] = "showYear()";
+}
+@section Head {
+<script>
+// Embedded script: picture rollover on the Learn page
+function showBear() {
+  document.getElementById("moodPic").src = "@Url.Content("~/images/bear.png")";
+  document.getElementById("moodPic").alt = "Chart of a falling market";
+  document.getElementById("moodText").innerHTML = "<strong>Bear market:</strong> prices are falling and investors feel nervous.";
+}
+
+function showBull() {
+  document.getElementById("moodPic").src = "@Url.Content("~/images/bull.png")";
+  document.getElementById("moodPic").alt = "Chart of a rising market";
+  document.getElementById("moodText").innerHTML = "<strong>Bull market:</strong> prices are rising and investors feel confident.";
+}
+
+// Changes the text size of the whole page
+function changeSize(size) {
+  document.body.style.fontSize = size;
+}
+</script>
+}
+<h1>Learn the basics</h1>
+<form method="post" asp-controller="Home" asp-action="SetTextSize" class="note">
+<label class="inline" for="size">Remember this size next time:</label>
+<select id="size" name="size" class="pick" style="width: 140px;"><option value="small">Small</option><option value="normal" selected>Normal</option><option value="large">Large</option></select>
+<input type="submit" class="btn" style="margin-top: 0;" value="Save as my default">
+</form>
+<p><strong>Text size:</strong>
+<input type="button" class="btn" value="A-" onclick="changeSize('15px')">
+<input type="button" class="btn" value="A" onclick="changeSize('17px')">
+<input type="button" class="btn" value="A+" onclick="changeSize('20px')"></p>
+<nav class="card"><h2>On this page</h2><ol>
+<li><a href="#basics">Market basics</a></li><li><a href="#mood">Bull and bear markets</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#first-steps">First steps</a></li></ol></nav>
+<article class="card" id="basics">
+<h2>Market basics</h2>
+<p>The Saudi Exchange, known as Tadawul, is where shares of Saudi companies are bought and sold. A share is a small piece of ownership in a company. When the company does well, its share price may rise and it may pay dividends. When it does badly, the price may fall.</p>
+<p>The Capital Market Authority (CMA) regulates the market. Companies are listed on the Main Market or on Nomu, the parallel market for smaller companies with lighter listing rules.</p>
+</article>
+<section class="card" id="mood">
+<h2>Bull market or bear market?</h2>
+<p>Move your mouse over the picture to see the other kind of market.</p>
+<img id="moodPic" src="~/images/bull.png" width="480" height="240" alt="Chart of a rising market" onmouseover="showBear()" onmouseout="showBull()">
+<p id="moodText"><strong>Bull market:</strong> prices are rising and investors feel confident.</p>
+</section>
+<section id="glossary">
+<h2>Glossary</h2>
+<table summary="Key market terms and their meanings">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td class="mono">Share</td><td>A unit of ownership in a company.</td></tr>
+<tr class="alt"><td class="mono">Dividend</td><td>A part of company profit paid to shareholders.</td></tr>
+<tr><td class="mono">Index (TASI)</td><td>A number that tracks how a group of listed companies performs overall.</td></tr>
+<tr class="alt"><td class="mono">IPO</td><td>The first time a company offers its shares to the public.</td></tr>
+<tr><td class="mono">Sector</td><td>A group of similar businesses, such as banks or telecom.</td></tr>
+<tr class="alt"><td class="mono">Diversification</td><td>Spreading money across different investments to reduce risk.</td></tr>
+</tbody></table>
+</section>
+<article class="card" id="first-steps">
+<h2>First steps</h2>
+<ol>
+<li>Learn the terms above before investing.</li>
+<li>Choose a broker licensed by the CMA.</li>
+<li>Start with a small amount you can afford to lose.</li>
+<li>Spread your money across sectors.</li>
+<li>Review your choices regularly and keep learning.</li>
+</ol>
+<p class="note">Educational content only. This is not financial advice.</p>
+</article>
+<a class="top-link" href="#top">Back to top</a>

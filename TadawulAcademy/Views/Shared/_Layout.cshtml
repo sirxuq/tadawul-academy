@@ -1,51 +1,57 @@
-﻿<!DOCTYPE html>
+@{
+    var active = ViewData["Active"] as string ?? "";
+    var onload = ViewData["Onload"] as string ?? "showYear()";
+    var userName = Context.Session.GetString("UserName");
+    var pageViews = Context.Session.GetInt32("PageViews") ?? 0;
+    var size = Context.Request.Cookies["TextSize"];
+    var fontSize = "16px";
+    if (size == "small") { fontSize = "14px"; }
+    if (size == "large") { fontSize = "19px"; }
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - TadawulAcademy</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/TadawulAcademy.styles.css" asp-append-version="true" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Beginner guide to the Saudi stock market">
+<title>@ViewData["Title"] | Tadawul Academy</title>
+<link rel="stylesheet" type="text/css" href="~/css/style.css">
+<script src="~/js/script.js"></script>
+@await RenderSectionAsync("Head", required: false)
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">TadawulAcademy</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                    <partial name="_LoginPartial" />
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - TadawulAcademy - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+<body id="top" onload="@onload" style="font-size: @fontSize;">
+<header class="site-header">
+<div class="wrap">
+<img src="~/images/logo.svg" class="logo" width="340" height="96" alt="Tadawul Academy logo. Click it to open the About Us page." usemap="#logomap">
+<map name="logomap"><area shape="circle" coords="48,48,32" href="~/Home/About" alt="About Us (icon)"><area shape="rect" coords="98,0,340,96" href="~/Home/About" alt="About Us (title)"></map>
+<nav>
+<ul>
+<li><a href="~/" class="@(active == "Index" ? "active" : "")">Home</a></li>
+<li><a href="~/Home/Learn" class="@(active == "Learn" ? "active" : "")">Learn</a><ul class="submenu"><li><a href="~/Home/Learn#basics">Market Basics</a></li><li><a href="~/Home/Learn#glossary">Glossary</a></li><li><a href="~/Home/Learn#first-steps">First Steps</a></li></ul></li>
+<li><a href="~/Home/Market" class="@(active == "Market" ? "active" : "")">Market Data</a></li>
+<li><a asp-controller="Watchlist" asp-action="Index" class="@(active == "Watchlist" ? "active" : "")">Watchlist</a></li>
+@if (userName != null)
+{
+<li><a asp-controller="Account" asp-action="MyAccount" class="@(active == "Account" ? "active" : "")">My Account</a></li>
+}
+else
+{
+<li><a asp-controller="Account" asp-action="Login" class="@(active == "Login" ? "active" : "")">Login</a></li>
+<li><a asp-controller="Account" asp-action="SignUp" class="@(active == "SignUp" ? "active" : "")">Sign Up</a></li>
+}
+<li><a href="~/Home/About" class="@(active == "About" ? "active" : "")">About Us</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<div class="page">
+@RenderBody()
+</div>
+<footer class="site-footer">
+<div class="wrap">
+<p>&copy; <span id="year">2026</span> Tadawul Academy | CPIS-358 Assignment 3 | Educational content only, not financial advice.</p>
+<p><a href="~/">Home</a> | <a href="~/Home/Learn">Learn</a> | <a href="~/Home/Market">Market Data</a> | <a href="~/Home/About">About Us</a> | Pages viewed in this session: @pageViews</p>
+</div>
+</footer>
 </body>
 </html>

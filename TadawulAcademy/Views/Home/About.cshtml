@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "About Us";
+    ViewData["Active"] = "About";
+    ViewData["Onload"] = "showYear()";
+}
+@section Head {
+<script>
+// Embedded script: shows or hides the project facts table
+function toggleFacts() {
+  var facts = document.getElementById("factsBox");
+  var button = document.getElementById("factsButton");
+  if (facts.style.display == "none") {
+    facts.style.display = "block";
+    button.value = "Hide project facts";
+  } else {
+    facts.style.display = "none";
+    button.value = "Show project facts";
+  }
+}
+</script>
+}
+<h1>About us</h1>
+<section class="card">
+<h2>Our mission</h2>
+<p>We are two Information Systems students at King Abdulaziz University. We built Tadawul Academy as our CPIS-358 project to make the Saudi stock market easier to understand for beginners.</p>
+</section>
+<section>
+<h2>The team</h2>
+<table summary="Team members and student IDs">
+<thead><tr><th>Name</th><th>Student ID</th></tr></thead>
+<tbody>
+<tr><td>Ali Alalaslaa</td><td class="mono">2438835</td></tr>
+<tr class="alt"><td>Hasan Aljallad</td><td class="mono">2337294</td></tr>
+</tbody></table>
+</section>
+<section>
+<h2>Project facts</h2>
+<p><input type="button" id="factsButton" class="btn" value="Hide project facts" onclick="toggleFacts()"></p>
+<div id="factsBox">
+<table summary="Course details">
+<tbody>
+<tr><th>Course</th><td>CPIS-358 Internet Applications &amp; Web Programming</td></tr>
+<tr><th>Section</th><td>IS3</td></tr>
+<tr><th>Instructor</th><td>Dr. Sachi Arafat</td></tr>
+<tr><th>Built with</th><td>HTML, CSS, JavaScript, Git and GitHub</td></tr>
+</tbody></table>
+</div>
+</section>
+<a class="top-link" href="#top">Back to top</a>
