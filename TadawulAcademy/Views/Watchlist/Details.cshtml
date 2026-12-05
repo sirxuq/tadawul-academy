@@ -1,0 +1,15 @@
+@model WatchItem
+@{
+    ViewData["Title"] = "Company Details";
+    ViewData["Active"] = "Watchlist";
+}
+<h1>Company details</h1>
+<section class="card shadow">
+<table class="small-table">
+<tr><th>Ticker</th><td class="mono">@Model.Ticker</td></tr>
+<tr><th>Company</th><td>@Model.Company</td></tr>
+<tr><th>Note</th><td>@Model.Note</td></tr>
+<tr><th>Added</th><td>@Model.DateAdded.ToString("yyyy-MM-dd HH:mm")</td></tr>
+</table>
+<p class="actions"><a asp-action="Edit" asp-route-id="@Model.Id">Edit</a><a asp-action="Index">Back to list</a></p>
+</section>

@@ -1,0 +1,28 @@
+@model IEnumerable<WatchItem>
+@{
+    ViewData["Title"] = "My Watchlist";
+    ViewData["Active"] = "Watchlist";
+}
+<h1>My watchlist</h1>
+<p class="note">Companies you want to follow. This list is saved in the database and belongs only to you. Educational use only.</p>
+<p class="actions"><a class="btn" style="text-decoration: none; display: inline-block;" asp-action="Create">Add a company</a> <a asp-action="SearchForm">Search my list</a></p>
+@if (!Model.Any())
+{
+<p>Your watchlist is empty. Add your first company.</p>
+}
+else
+{
+<table>
+<tr><th>Ticker</th><th>Company</th><th>Note</th><th>Added</th><th>Actions</th></tr>
+@foreach (var item in Model)
+{
+<tr>
+<td class="mono">@item.Ticker</td>
+<td>@item.Company</td>
+<td>@item.Note</td>
+<td>@item.DateAdded.ToString("yyyy-MM-dd")</td>
+<td class="actions"><a asp-action="Details" asp-route-id="@item.Id">Details</a><a asp-action="Edit" asp-route-id="@item.Id">Edit</a><a asp-action="Delete" asp-route-id="@item.Id">Delete</a></td>
+</tr>
+}
+</table>
+}

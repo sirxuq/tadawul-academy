@@ -1,0 +1,27 @@
+@model IEnumerable<WatchItem>
+@{
+    ViewData["Title"] = "Search Results";
+    ViewData["Active"] = "Watchlist";
+}
+<h1>Search results</h1>
+<p>You searched for: <strong>@ViewBag.Term</strong></p>
+@if (!Model.Any())
+{
+<p>No company found.</p>
+}
+else
+{
+<table>
+<tr><th>Ticker</th><th>Company</th><th>Note</th><th>Actions</th></tr>
+@foreach (var item in Model)
+{
+<tr>
+<td class="mono">@item.Ticker</td>
+<td>@item.Company</td>
+<td>@item.Note</td>
+<td class="actions"><a asp-action="Details" asp-route-id="@item.Id">Details</a><a asp-action="Edit" asp-route-id="@item.Id">Edit</a><a asp-action="Delete" asp-route-id="@item.Id">Delete</a></td>
+</tr>
+}
+</table>
+}
+<p class="actions"><a asp-action="SearchForm">New search</a><a asp-action="Index">Back to list</a></p>

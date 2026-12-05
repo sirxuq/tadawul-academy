@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Search Watchlist";
+    ViewData["Active"] = "Watchlist";
+}
+<h1>Search my watchlist</h1>
+<section class="card shadow form-box">
+<form method="get" asp-action="ShowSearchResult">
+<label for="term">Ticker or company name</label>
+<input type="text" id="term" name="term" class="field" maxlength="60">
+<p><input type="submit" class="btn" value="Search"> <a asp-action="Index">Back to list</a></p>
+</form>
+</section>

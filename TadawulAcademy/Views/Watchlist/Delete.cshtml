@@ -1,0 +1,17 @@
+@model WatchItem
+@{
+    ViewData["Title"] = "Delete Company";
+    ViewData["Active"] = "Watchlist";
+}
+<h1>Delete company</h1>
+<section class="card shadow">
+<p class="summary-error">Are you sure you want to delete this company from your watchlist?</p>
+<table class="small-table">
+<tr><th>Ticker</th><td class="mono">@Model.Ticker</td></tr>
+<tr><th>Company</th><td>@Model.Company</td></tr>
+<tr><th>Note</th><td>@Model.Note</td></tr>
+</table>
+<form method="post" asp-action="Delete" asp-route-id="@Model.Id">
+<input type="submit" class="btn" value="Yes, delete"> <a asp-action="Index">Cancel</a>
+</form>
+</section>

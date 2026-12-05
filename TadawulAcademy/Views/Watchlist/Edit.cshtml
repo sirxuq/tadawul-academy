@@ -1,0 +1,21 @@
+@model WatchItem
+@{
+    ViewData["Title"] = "Edit Company";
+    ViewData["Active"] = "Watchlist";
+}
+<h1>Edit company</h1>
+<section class="card shadow form-box">
+<form method="post" asp-action="Edit" asp-route-id="@Model.Id">
+<input type="hidden" asp-for="Id">
+<label asp-for="Ticker">Ticker (4 digits)</label>
+<input asp-for="Ticker" class="field" maxlength="4">
+<span asp-validation-for="Ticker" class="field-error"></span>
+<label asp-for="Company">Company name</label>
+<input asp-for="Company" class="field" maxlength="60">
+<span asp-validation-for="Company" class="field-error"></span>
+<label asp-for="Note">Note (optional)</label>
+<textarea asp-for="Note" class="field" rows="3" cols="30" maxlength="200"></textarea>
+<span asp-validation-for="Note" class="field-error"></span>
+<p><input type="submit" class="btn" value="Save changes"> <a asp-action="Index">Back to list</a></p>
+</form>
+</section>
