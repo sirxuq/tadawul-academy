@@ -1,0 +1,42 @@
+@model AppUser
+@{
+    ViewData["Title"] = "My Account";
+    ViewData["Active"] = "Account";
+}
+<h1>My account</h1>
+<section class="card shadow">
+<h2>Your details (read from the database)</h2>
+<table class="small-table">
+<tr><th>Name</th><td>@Model.FullName</td></tr>
+<tr><th>Email</th><td>@Model.Email</td></tr>
+<tr><th>Experience</th><td>@Model.Level</td></tr>
+<tr><th>Joined</th><td>@Model.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td></tr>
+</table>
+<form method="post" asp-action="Logout"><input type="submit" class="btn" value="Log out"></form>
+</section>
+<section class="card">
+<h2>Session</h2>
+<p>A session lives on the server while you are logged in. It ends when you log out or after 20 minutes without activity.</p>
+<table class="small-table">
+<tr><th>Session id</th><td class="mono">@ViewBag.SessionId</td></tr>
+<tr><th>Pages viewed in this session</th><td>@ViewBag.PageViews</td></tr>
+<tr><th>Logged-in user id (stored in the session)</th><td>@Context.Session.GetInt32("UserId")</td></tr>
+</table>
+</section>
+<section class="card">
+<h2>Cookies</h2>
+<p>Cookies are small values saved in your browser.</p>
+<table class="small-table">
+<tr><th>Cookie</th><th>Value</th><th>Used for</th></tr>
+@foreach (var c in Context.Request.Cookies)
+{
+    var secret = c.Key.StartsWith(".AspNetCore");
+    string purpose = "";
+    if (c.Key == "LastVisit") { purpose = "Shows your last visit on the Home page (30 days)."; }
+    else if (c.Key == "TextSize") { purpose = "Your saved text size on the Learn page (30 days)."; }
+    else if (secret) { purpose = "Holds your session id (security cookie)."; }
+<tr><td class="mono">@c.Key</td><td>@(secret ? "(hidden)" : c.Value)</td><td>@purpose</td></tr>
+}
+</table>
+<form method="post" asp-action="ClearCookies"><input type="submit" class="btn" value="Delete my saved cookies"></form>
+</section>

@@ -1,0 +1,51 @@
+@model SignUpViewModel
+@{
+    ViewData["Title"] = "Sign Up";
+    ViewData["Active"] = "SignUp";
+}
+<h1>Create your account</h1>
+<section class="card shadow form-box">
+<form name="signupForm" method="post" asp-controller="Account" asp-action="SignUp" onsubmit="return validateSignup()" onreset="clearSignup()">
+<label for="fullname">Full name</label>
+<input type="text" id="fullname" asp-for="FullName" class="field" size="30" maxlength="40" onfocus="highlight(this)" onblur="formatName(this); unhighlight(this); checkName()">
+<p class="error" id="nameErr"></p>
+<span asp-validation-for="FullName" class="field-error"></span>
+<label for="email">Email</label>
+<input type="text" id="email" asp-for="Email" class="field" placeholder="name@example.com" onfocus="highlight(this)" onblur="unhighlight(this); checkEmail()">
+<p class="error" id="emailErr"></p>
+<span asp-validation-for="Email" class="field-error"></span>
+<label for="password">Password (at least 8 characters, with a number)</label>
+<input type="password" id="password" name="Password" class="field" autocomplete="off" onfocus="highlight(this)" onblur="unhighlight(this); checkPassword()">
+<p class="error" id="pwErr"></p>
+<span asp-validation-for="Password" class="field-error"></span>
+<label for="password2">Confirm password</label>
+<input type="password" id="password2" name="ConfirmPassword" class="field" autocomplete="off" onfocus="highlight(this)" onblur="unhighlight(this); checkPassword2()">
+<p class="error" id="pw2Err"></p>
+<span asp-validation-for="ConfirmPassword" class="field-error"></span>
+<label for="level">Your experience</label>
+<select id="level" name="Level" class="field pick" onchange="checkLevel()">
+<option value="">Choose one</option>
+<option value="beginner" selected="@(Model.Level == "beginner")">Complete beginner</option>
+<option value="some" selected="@(Model.Level == "some")">Some knowledge</option>
+<option value="experienced" selected="@(Model.Level == "experienced")">Experienced</option>
+</select>
+<p class="error" id="levelErr"></p>
+<span asp-validation-for="Level" class="field-error"></span>
+<p style="margin-top: 14px;"><label class="inline"><input type="checkbox" id="terms" name="AcceptTerms" value="true" onclick="checkTerms()"> I understand this site is for education only.</label></p>
+<p class="error" id="termsErr"></p>
+<span asp-validation-for="AcceptTerms" class="field-error"></span>
+<input type="submit" class="btn" value="Create account">
+<input type="reset" class="btn" value="Clear">
+<p class="msg" id="signupMsg"></p>
+</form>
+<p>Already registered? <a asp-action="Login">Log in</a>.</p>
+</section>
+<aside class="side card">
+<h2>Why sign up?</h2>
+<ul>
+<li>Keep your own watchlist of companies.</li>
+<li>Your account is saved in a database.</li>
+<li>No payment details are ever asked for.</li>
+</ul>
+<p class="note">Your password is stored as a hash, never as plain text.</p>
+</aside>

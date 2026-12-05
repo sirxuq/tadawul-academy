@@ -1,0 +1,42 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    ViewData["Active"] = "Login";
+}
+@section Head {
+<script>
+// Embedded script: show or hide the password
+function togglePassword() {
+  var field = document.getElementById("loginPassword");
+  if (document.getElementById("showPw").checked) {
+    field.type = "text";
+  } else {
+    field.type = "password";
+  }
+}
+</script>
+}
+<h1>Log in</h1>
+<section class="card shadow form-box">
+<form name="loginForm" method="post" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" onsubmit="return validateLogin()" onreset="clearLogin()">
+<div asp-validation-summary="ModelOnly"></div>
+<label for="loginEmail">Email</label>
+<input type="text" id="loginEmail" asp-for="Email" class="field" placeholder="name@example.com" onfocus="highlight(this)" onblur="unhighlight(this)">
+<p class="error" id="loginEmailErr"></p>
+<span asp-validation-for="Email" class="field-error"></span>
+<label for="loginPassword">Password</label>
+<input type="password" id="loginPassword" name="Password" class="field" onfocus="highlight(this)" onblur="unhighlight(this)">
+<p class="error" id="loginPwErr"></p>
+<span asp-validation-for="Password" class="field-error"></span>
+<p style="margin-top: 10px;"><label class="inline"><input type="checkbox" id="showPw" onclick="togglePassword()"> Show password</label></p>
+<input type="submit" class="btn" value="Log in">
+<input type="reset" class="btn" value="Clear">
+<p class="msg" id="loginMsg"></p>
+</form>
+<p>New here? <a asp-action="SignUp">Create an account</a>.</p>
+</section>
+<aside class="side card">
+<h2>Your account</h2>
+<p>Log in to open your watchlist and see your cookies and session.</p>
+<p>No account yet? <a asp-action="SignUp">Sign up</a> first, or read the <a href="~/Home/Learn">Learn</a> pages without logging in.</p>
+</aside>
